@@ -24,4 +24,4 @@ Given that Settle Up is a feature that signal the end of a session with no furth
 
 ## RMMM
 
-TODO AFTER RISKS ARE ASSIGNED
+Owned Risk: Given that finals is coming up and other classes demand attention from the group members, then there is concern that the responsibilities delegated to any given team member may not be fulfilled by that team member and would have to be picked up by the other team members.
