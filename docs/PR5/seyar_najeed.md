@@ -22,4 +22,4 @@ Given that my part of Settle Up depends on the work being done in session.cpp, t
 
 ## RMMM
 
-To Do after risks are assigned.
+Owned Risk: Given that Settle Up is a feature that signal the end of a session with no further actions that should be made at the end of it, there is concern that the disabling functionality that Settle Up should have bugs out and makes the system unusable before the accountant uses the Settle Up feature.

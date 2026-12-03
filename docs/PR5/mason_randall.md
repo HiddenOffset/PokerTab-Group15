@@ -24,6 +24,8 @@
 
 ### RMMM
 
+Owned Risk: Given that the dashboard we are using has several parts working in tandem with each other, then there is concern that adding this settle up feature, could then break our already working dashboard and the buttons inside
+
 - **Response word: ** [Mitigate]
 - **Mitigation:** [What I am doing now to lower the odds of a bug issue that could take us time or even make us miss the deadline is work early and talk conisitenly with teammates so they can be clued in on what is going on the settle up feature]
 - **Monitoring:** [the trigger I am watching is when testing the settle up program I am writing to see if it fails or breaks anything insde the dashboard.]
