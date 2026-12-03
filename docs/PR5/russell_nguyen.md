@@ -24,4 +24,14 @@ Given that Settle Up is a feature that signal the end of a session with no furth
 
 ## RMMM
 
-Owned Risk: Given that finals is coming up and other classes demand attention from the group members, then there is concern that the responsibilities delegated to any given team member may not be fulfilled by that team member and would have to be picked up by the other team members.
+**Owned Risk:** Given that finals is coming up and other classes demand attention from the group members, then there is concern that the responsibilities delegated to any given team member may not be fulfilled by that team member and would have to be picked up by the other team members.
+
+**Response:** Escalate
+
+**Mitigation:** Right now, I will help delegate the tasks that are easier and less time-consuming to the group members that are more likely to be non-communicative or inconsistent with their contributions. Unfortunately, this also means that the team members who contribute regularly and the most will get part of the feature to be developed that is more involved, difficult, and time-consuming. The regular contributors have been informed about this risk, so they should be expecting the worst case scenario while hoping for the best. Overall, this will ensure that the majority of the feature gets developed before having to respond to the threat, if it even comes to that point.
+
+**Monitoring:** The trigger I am watching is commit history and communications within the discord group chat. Once the final deadline is nearing, and confidence drops past a certain point, then appropriate action will be taken.
+
+**Management:** The work will be distributed to the team member who has either had the best record in completing the tasks they are assigned to on-time or to a team member that is already finished with their task. Additionally, the instructor will be notified as there is not much that can be done to help the underperforming team member since the final date is so near.
+
+**Status:** Watching
