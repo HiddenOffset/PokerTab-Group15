@@ -12,19 +12,27 @@ Acceptance Criterion 2: For any balanced session, applying every listed payment 
 
 Acceptance Criterion 3: After the Settle-Up feature is used, the session goes into a "read-only" mode where no new players, buy-ins, cash-outs, or removals can happen.
 
-In Scope:
+In Scope: Changing how the sessions are saved, changing the dashboard to accomodate for the Settle-Up buttons, creating a way for the program to display which players pay out which other players, disabling the functionality of other features once Settle-Up has been used.
 
-Out of Scope:
+Out of Scope: Fixing Cash-Out, fixing bugs unrelated to the Settle-Up feature, improving session features that are utilized by Settle-Up.
 
 ## Top Risks
 
-[COMPLETE AFTER risk_register.md]
+The top risks of the project come with how dependent on other features the Settle-Up feature is, making sure it disables every other feature (buy-in, cash-out, removing players, adding players, itself) only after it is utilized the first time, and the inclusion of Settle-Up in the GUI could displace the other buttons and make those displaced buttons unusable. 
+
+The reason why Settle-Up being dependent on other functions is a top risk is because any changes to any other functions could trigger a rewrite for the whole Settle-Up feature, wasting a lot of time and resetting progress back to zero. 
+
+The reason why ensuring Settle-Up disabling features at the wrong time is a top risk is because Settle-Up is intended to be a final feature, ending sessions as it tells who pays out who. If Settle-Up bugs and disables the functionality of a session before it is triggered, it leads to the entire application being useless for the problem it is supposed to solve as no one can interact with it to do anything meaningful.
+
+The reason that Settle-Up potentially displacing elements already on the GUI is a top risk is because these elements may get moved into an inconvenient place, discouraging users to use the program that is purported to help solve a problem they have, not make another big issue. This will also take time from the team to ensure that the GUI is restructured into a more user-friendly way, wasting more time that could go into making the Settle-Up feature itself more user-friendly on its functionality.
 
 ## Change Control
 
-[In 3 to 5 sentences, explain how your team handles a change request: written down, priced in days, decided by the team, register updated. Make one GitHub Issue per piece of the feature, each with an owner, all in Todo. Save the board screenshot as board.png.]
+Our team will handle a change request by coming to the team with a plan on what needs to be changed, which peoples' features and responsibilities the change affects, and what risks may occur if this change request gets approved. They need a solid explanation on why this needs to change when they present their plan, along with majority approval from the regularly contributing team members. Once the team approves this change, the risks of the change are all owned by the person who put forward the change request and it is their job to either ensure the tasks of the change request are successfully delegated or done by them if no one else has the bandwidth to do so.
 
 ## Board Snapshot
+
+![](board.png)
 
 ## Build Plan
 
