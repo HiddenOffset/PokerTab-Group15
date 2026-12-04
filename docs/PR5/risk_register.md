@@ -35,9 +35,17 @@
 - **Cost in days:** 4 Days
 - **Exposure:** 0.4 * 4 = 1.6
 
+**Risk 5**: Given that users may have the tendencies to be addicted to gambling or are already gambling addicts, then there is concern that this software will end up doing more harm by helping to facilitate their potential or real gambling addiction.
+
+- **Category:** Business
+- **Probability:** 0.7
+- **Impact:** 3 Marginal
+- **Cost in days:** 2 Days
+- **Exposure:** 0.7 * 2 = 1.4
+
 ### ---CUTOFF LINE---
 
-**Risk 5:** Given that my part of the feature involves connecting dashboard.cpp to session.cpp, then there is concern that the information being displayed on the dashboard may not match the actual amount each player owes.
+**Risk 6:** Given that my part of the feature involves connecting dashboard.cpp to session.cpp, then there is concern that the information being displayed on the dashboard may not match the actual amount each player owes.
 
 - **Category:** Technical
 - **Probability:** 0.4
@@ -45,7 +53,7 @@
 - **Cost in days:** 3 Days
 - **Exposure:** 0.4 * 3 = 1.2
 
-**Risk 6:** Given that the buttons that are being implemnted may be confusing for users to understand while using then there is concern that players will, not understand and make wrong adjustments and or decide to not use the program.
+**Risk 7:** Given that the buttons that are being implemnted may be confusing for users to understand while using then there is concern that players will, not understand and make wrong adjustments and or decide to not use the program.
 
 - **Category:** [business]
 - **Probability:** [0.3]
@@ -62,3 +70,5 @@ Risk 2: Seyar
 Risk 3: Mason
 
 Risk 4: Russell
+
+Risk 5: Eric
