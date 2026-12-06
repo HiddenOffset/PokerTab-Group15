@@ -555,6 +555,18 @@ namespace pokertab {
         }
         ImGui::EndDisabled();
 
+        //Making settle up button
+        ImGui::Spacing();
+
+		if (ImGui::Button("Settle Up", ImVec2(-1, 40))) { //Button for settle up
+            //Just the design for now will be added on
+        }
+
+        ImGui::TextWrapped(
+			"24/7 confidential hotline for gambaling in califonria 1-800-426-2537." // Gambaling hotline number for california will be displayed here
+        );
+		//End of the button design for settle up
+
         if (!buyInError_.empty())
         {
             ImGui::PushStyleColor(ImGuiCol_Text, kErrorRed);

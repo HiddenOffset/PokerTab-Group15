@@ -270,3 +270,4 @@ TEST_CASE("Bug 95 - duplicate session names do not overwrite files", "[BUG-95]")
     CHECK(loadedSecond.players()[0].name == "Mason");
 
 }
+
