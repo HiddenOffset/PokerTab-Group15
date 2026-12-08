@@ -555,17 +555,18 @@ namespace pokertab {
         }
         ImGui::EndDisabled();
 
-        //Making settle up button
+        //Making the settle up button 
         ImGui::Spacing();
 
-		if (ImGui::Button("Settle Up", ImVec2(-1, 40))) { //Button for settle up
-            //Just the design for now will be added on
+        if (ImGui::Button("Settle Up", ImVec2(-1, 40))) { //Button for the settle up
+            //Code for it to run
         }
 
         ImGui::TextWrapped(
-			"24/7 confidential hotline for gambaling in califonria 1-800-426-2537." // Gambaling hotline number for california will be displayed here
+            "When the game is finished click settle up to figure out who owes who." //What the function does
         );
-		//End of the button design for settle up
+		//End of the settle up button
+
 
         if (!buyInError_.empty())
         {
@@ -575,7 +576,17 @@ namespace pokertab {
         }
         ImGui::EndChild();
 
-        ImGui::Dummy(ImVec2(0, ImGui::GetContentRegionAvail().y - 150));
+        // ImGui::Dummy(ImVec2(0, ImGui::GetContentRegionAvail().y - 150));
+        //Button/pannel for the settle up feature
+        ImGui::BeginChild("Finish Up", ImVec2(0, 150), ImGuiChildFlags_Borders);
+
+        ImGui::TextDisabled("Finish Up");
+            ImGui::Spacing();
+            
+
+        ImGui::EndChild();
+
+        //End of additon
 
         ImGui::BeginChild("potInfo", ImVec2(0, 0), ImGuiChildFlags_Borders);
         ImGui::Text("Buy-ins      %s", formatCents(s.potCents()).c_str());
@@ -586,6 +597,10 @@ namespace pokertab {
         ImGui::BeginDisabled();
         ImGui::EndDisabled();
         ImGui::TextDisabled("Enabled when unaccounted = $0.00 (REQ-16).");
+
+        ImGui::Spacing();
+        ImGui::TextWrapped("24/7 confidential hotline for gambaling in califonria 1-800-426-2537."); //Ethics to get help
+
         ImGui::EndChild();
     }
 
