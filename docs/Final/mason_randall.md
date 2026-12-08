@@ -4,7 +4,7 @@
 - **Explanation:** I am responsible for the creation and display of settle up. I built the button for simple use so that users wont be scared off when using the application. The issue I am working on is https://github.com/HiddenOffset/PokerTab-Group15/issues/121 
 -my issue is [Issue #121] 
 ## 2)My Code
--**Links to PR merges :** []
+-**Links to PR merges :** [https://github.com/HiddenOffset/PokerTab-Group15/pull/126](1)
 
 ## 3) My Test
 
@@ -13,7 +13,7 @@
 
 ![before test](screenshots/mason_randall_test_before1.png)
 
-![after test](screenshots/mason_randall_test_after1.png)
+![after test](screenshots/mason_randall_test_after.png)
 
 ### Test 2 - Who pays who is displayed correctly
 
