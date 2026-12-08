@@ -218,4 +218,10 @@ namespace pokertab {
         return std::nullopt;
     }
 
+    // TODO: implement Settle Up. Stub so tests/test_settle_up.cpp compiles and fails.
+    std::optional<SettleUpError> Session::recordSettleUp(std::vector<Payment>& payments) const {
+        payments.clear();
+        return std::nullopt;
+    }
+
 }  // namespace pokertab

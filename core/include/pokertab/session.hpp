@@ -46,6 +46,20 @@ namespace pokertab {
         AmountTooLarge
     };
 
+    //report why a session cannot be settled
+    enum class SettleUpError
+    {
+        Unbalanced  // total buy-ins != total cash-outs
+    };
+
+    //one transfer in the settle-up result: fromPlayerId pays toPlayerId
+    struct Payment
+    {
+        int fromPlayerId = 0;
+        int toPlayerId = 0;
+        Cents amountCents = 0;
+    };
+
     class Session {
     public:
         // REQ-1: new empty session with a user-supplied name and the current date.
@@ -80,6 +94,12 @@ namespace pokertab {
 
         //mock for the tests, will be fixed later
         std::optional<CashOutError> recordCashOut(int playerId, std::string_view amount);
+
+        //work out who pays whom so every loser pays exactly what they lost and
+        //every winner receives exactly what they won. Fills `payments` and
+        //returns std::nullopt on success, or an error and leaves `payments` empty.
+        //NOT IMPLEMENTED YET: stub returns success with no payments.
+        std::optional<SettleUpError> recordSettleUp(std::vector<Payment>& payments) const;
 
         // Next ids handed out by the session; persisted so reloads stay unique.
         int nextPlayerId() const { return nextPlayerId_; }
