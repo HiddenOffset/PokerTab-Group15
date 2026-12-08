@@ -41,19 +41,40 @@ Wireframes: [docs/wireframes](docs/wireframes) · Screenshots: [docs/screenshots
 
 ## Quick start
 
-```
-cmake -S . -B build
-cmake --build build
-ctest --test-dir build -C debug --output-on-failure
+### Make dependencies
+You will need cmake, a build tool(like make), and a c++17 compiler. 
+
+On linux you will also need [GLFW Dependencies](https://www.glfw.org/docs/latest/compile_guide.html#compile_deps_wayland). 
+
+```bash
+sudo apt install g++ cmake make libwayland-dev libxkbcommon-dev xorg-dev
 ```
 
+On windows downlaod and install [visual studio community](https://visualstudio.microsoft.com/downloads/)
+
+After installing restart your computer to update your path variable and finish the installation. 
+
+### Building
+
+```bash
+cmake -S . -B build
+cmake --build build
 ```
-cmake --build build --config Debug
-& ".\build\Debug\pokertab_tests.exe" --reporter compact
-```
+
+### Running
+
 Then run `build/app/pokertab` (macOS, Linux) or `build\app\Debug\pokertab.exe`
 (Windows). Sessions are saved to `~/.pokertab/sessions/` or
 `%APPDATA%\PokerTab\sessions\`.
+
+### Testing
+
+```bash
+ctest --test-dir build -C debug --output-on-failure
+cmake --build build --config Debug
+& ".\build\Debug\pokertab_tests.exe" --reporter compact
+```
+
 
 ## Team
 
