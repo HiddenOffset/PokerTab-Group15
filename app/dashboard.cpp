@@ -599,7 +599,7 @@ namespace pokertab {
         ImGui::TextDisabled("Enabled when unaccounted = $0.00 (REQ-16).");
 
         ImGui::Spacing();
-        ImGui::TextWrapped("24/7 confidential hotline for gambaling in califonria 1-800-426-2537."); //Ethics to get help
+        ImGui::TextWrapped("24/7 confidential national hotline for gambling 1-800-697-3738."); //Ethics to get help
 
         ImGui::EndChild();
     }
