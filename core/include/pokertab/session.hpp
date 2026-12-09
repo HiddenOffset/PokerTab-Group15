@@ -49,7 +49,8 @@ namespace pokertab {
     //report why a session cannot be settled
     enum class SettleUpError
     {
-        Unbalanced  // total buy-ins != total cash-outs
+        NotAllCashedOut,  // a player who bought in has not cashed out yet
+        Unbalanced        // total buy-ins != total cash-outs
     };
 
     //one transfer in the settle-up result: fromPlayerId pays toPlayerId
@@ -98,8 +99,8 @@ namespace pokertab {
         //work out who pays whom so every loser pays exactly what they lost and
         //every winner receives exactly what they won. Fills `payments` and
         //returns std::nullopt on success, or an error and leaves `payments` empty.
-        //NOT IMPLEMENTED YET: stub returns success with no payments.
-        std::optional<SettleUpError> recordSettleUp(std::vector<Payment>& payments) const;
+        //players who never bought in are skipped; anyone else must have cashed out
+        std::optional<SettleUpError> recordSettleUp(std::vector<Payment>& payments);
 
         // Next ids handed out by the session; persisted so reloads stay unique.
         int nextPlayerId() const { return nextPlayerId_; }
