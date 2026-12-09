@@ -63,6 +63,6 @@ TEST_CASE("Settle Up has every loser pay exactly what they lost and every winner
         const Cents net = player.netCents();
         CHECK(paid[player.id] == (net < 0 ? -net : 0));
         CHECK(received[player.id] == (net > 0 ? net : 0));
-        CHECK(net + received[player.id] - paid[player.id] == 0);
+        CHECK(net - received[player.id] + paid[player.id] == 0);
     }
 }
