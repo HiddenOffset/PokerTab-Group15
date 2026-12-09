@@ -218,9 +218,39 @@ namespace pokertab {
         return std::nullopt;
     }
 
-    // TODO: implement Settle Up. Stub so tests/test_settle_up.cpp compiles and fails.
-    std::optional<SettleUpError> Session::recordSettleUp(std::vector<Payment>& payments) const {
-        payments.clear();
+    //match losers to winners greedily in player order: each payment fully
+    //settles a loser or a winner, so there are at most players - 1 payments
+    std::optional<SettleUpError> Session::recordSettleUp(std::vector<Payment>& payments) {
+        payments.clear(); // just in case payments, which should be empty, gets passed through w stuff inside
+
+        struct Balance { int playerId; Cents cents; };
+        std::vector<Balance> losers;
+        std::vector<Balance> winners;
+        for (const auto& p : players_) {
+            if (!p.cashedOut()) {
+                if (p.transactions.empty()) continue;  // never played
+                return SettleUpError::NotAllCashedOut;
+            }
+            const Cents net = p.netCents();
+            if (net < 0) losers.push_back({ p.id, -net });
+            else if (net > 0) winners.push_back({ p.id, net });
+        }
+
+        // everyone left has cashed out, so a non-empty pot means money is missing or extra
+        if (potCents() != 0) {
+            return SettleUpError::Unbalanced;
+        }
+
+        std::size_t l = 0;
+        std::size_t w = 0;
+        while (l < losers.size() && w < winners.size()) {
+            const Cents amount = std::min(losers[l].cents, winners[w].cents);
+            payments.push_back({ losers[l].playerId, winners[w].playerId, amount });
+            losers[l].cents -= amount;
+            winners[w].cents -= amount;
+            if (losers[l].cents == 0) ++l;
+            if (winners[w].cents == 0) ++w;
+        }
         return std::nullopt;
     }
 
