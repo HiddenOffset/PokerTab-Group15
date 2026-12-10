@@ -24,7 +24,7 @@ After: ![After](screenshots/eric_miao_test_after.png)
 
 ## My Risk
 
-
+My risk was that users would be addicted to gambling as a result of this software. Because we have not released our software we do not believe anybody has become addicted to gambling as a result of our software. We did add a gambling hotline to be visible, and will continue to monitor to see if this risk comes to be. 
 
 ## AI Disclosure Note
 

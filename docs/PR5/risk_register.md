@@ -52,6 +52,7 @@
 - **Impact:** 3 Marginal
 - **Cost in days:** 2 Days
 - **Exposure:** 0.7 * 2 = 1.4
+- **Final Status:** Watching
 
 ### ---CUTOFF LINE---
 
