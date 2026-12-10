@@ -25,7 +25,10 @@
 - **Impact:** [2 Critical]
 - **cost in days:** [3 days]
 - **Exposure:** [0.6 * 3 = 1.8]
-
+- **Status:** [Closed]
+- **Trigger:** [Did not go off]
+- **Action:** [The code I have worked on I made sure everything I was working on was tested and also was able to be seen on the dashboard.
+- **Final Status:** [Closed]
 
 **Risk 4:** Given that finals is coming up and other classes demand attention from the group members, then there is concern that the responsibilities delegated to any given team member may not be fulfilled by that team member and would have to be picked up by the other team members.
 
