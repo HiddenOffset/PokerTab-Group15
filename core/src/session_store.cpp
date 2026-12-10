@@ -20,6 +20,7 @@ using nlohmann::json;
 std::string SessionStore::toJson(const Session& s) {
     json j;
     j["schema"] = kSchemaVersion;
+    j["settled"] = s.settled;
     j["name"] = s.name();
     j["date"] = s.date();
     j["default_buy_in_cents"] = s.defaultBuyInCents();
@@ -57,6 +58,7 @@ Session SessionStore::fromJson(const std::string& text) {
         Session s = Session::create(j.at("name").get<std::string>(),
                                     j.at("date").get<std::string>());
         s.defaultBuyInCents_ = j.value("default_buy_in_cents", Cents{2000});
+        s.settled = j.value("settled", false);
         s.nextPlayerId_ = j.value("next_player_id", 1);
         s.nextTransactionId_ = j.value("next_transaction_id", 1);
 

@@ -51,6 +51,7 @@ namespace pokertab {
 
     void Dashboard::persist() {
         try {
+            session_->settled = isSettled();
             SessionStore::save(*session_, sessionPath_);
         }
         catch (const std::exception& e) {
@@ -109,6 +110,8 @@ namespace pokertab {
         try {
             session_ = SessionStore::load(path);
             sessionPath_ = path;
+            payments_.clear();
+            settled_ = session_->settled && !session_->recordSettleUp(payments_).has_value();
             //restore buy-in controls when opening a saved session
             selectedPlayerId_ = session_->players().empty() ? 0 : session_->players().front().id;
             buyInAmount_ = formatCents(session_->defaultBuyInCents()).substr(1);
