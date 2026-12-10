@@ -13,7 +13,7 @@ I worked on the part of Settle Up that disables the buttons on the dashboard aft
 
 ## My Tests
 
-Both of my tests were done manually and check the third acceptance criterion of [Issue #116](https://github.com/HiddenOffset/PokerTab-Group15/issues/116).
+Both of my tests were done manually and check the third acceptance criterion: After the Settle-Up feature is used, the session goes into a "read-only" mode where no new players, buy-ins, cash-outs, or removals can happen.
 
 ### Test 1 - Adding and removing players
 
