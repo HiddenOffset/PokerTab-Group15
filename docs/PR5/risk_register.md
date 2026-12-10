@@ -9,8 +9,14 @@
 - **Impact:** 2 Critical
 - **Cost in days:** 4 Days
 - **Exposure:** 0.5 * 4 = 2.0
+- **Trigger:** Did not occur
+- **Action:** I was able to complete my part of Settle Up without having to redo my code due to changes in session.cpp.
+- **Status:** Closed
 
 **Risk 2:** Given that Settle Up is a feature that signal the end of a session with no further actions that should be made at the end of it, there is concern that the disabling functionality that Settle Up should have bugs out and makes the system unusable before the accountant uses the Settle Up feature.
+- **Trigger:** Did not occur
+- **Action:** I tested the player actions before and after Settle Up to make sure they were only disabled after the session was settled.
+- **Status:** Closed
 
 - **Category:** Technical
 - **Probability:** 0.3
