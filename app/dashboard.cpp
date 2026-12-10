@@ -90,6 +90,9 @@ namespace pokertab {
         s.setDefaultBuyInCents(*buyIn);
         sessionPath_ = SessionStore::pathFor(s);
         session_ = std::move(s);
+        // Reset settlement status for a new session
+        settled_ = false;
+        payments_.clear();
         //reset buy-in controls for this session
         selectedPlayerId_ = 0;
         buyInAmount_ = formatCents(*buyIn).substr(1);
@@ -473,7 +476,12 @@ namespace pokertab {
 					ImGui::PopStyleColor(); //This will put it into netural colors when drawing a nonzero value. So no color here
                 }
 				//End of color coded changes
+
                 ImGui::PushID(p.id);
+
+                // Disable player actions after settle up
+                ImGui::BeginDisabled(settled_);
+
                 if (ImGui::SmallButton("Buy-in"))
                 {
                     onBuyIn(p.id, buyInAmount_);
@@ -493,7 +501,10 @@ namespace pokertab {
                 }
 
                 ImGui::EndDisabled();
+
+                ImGui::EndDisabled();
                 ImGui::PopID();
+
             }
 
             if (playerToRemove != 0) {
@@ -509,6 +520,8 @@ namespace pokertab {
         }
 
         // REQ-5: add player
+        // Disable adding players after settle up
+        ImGui::BeginDisabled(settled_);
         ImGui::Spacing();
         ImGui::TextUnformatted("Add player");
         ImGui::SameLine();
@@ -520,6 +533,7 @@ namespace pokertab {
         const bool enter = ImGui::InputTextWithHint("##player", "Name", &playerInput_, ImGuiInputTextFlags_EnterReturnsTrue);
         ImGui::SameLine();
         if (ImGui::Button("Add Player", ImVec2(120, 0)) || enter) onAddPlayer(playerInput_);
+        ImGui::EndDisabled();
         if (!playerError_.empty()) {
             ImGui::SameLine();
             ImGui::PushStyleColor(ImGuiCol_Text, kErrorRed);
@@ -543,7 +557,8 @@ namespace pokertab {
         const Session& s = *session_;
         ImGui::TextDisabled("BUY-IN");
         ImGui::BeginChild("amount", ImVec2(0, 210), ImGuiChildFlags_Borders);
-
+        // Disable transactions after settle up
+        ImGui::BeginDisabled(settled_);
         //choose which player receives the transaction
         const Player* selectedPlayer = s.findPlayer(selectedPlayerId_);
         ImGui::TextUnformatted("Player");
@@ -585,14 +600,18 @@ namespace pokertab {
             onCashOut(selectedPlayerId_, buyInAmount_);
         }
         ImGui::EndDisabled();
-
+        ImGui::EndDisabled(); // End of disabled transactions
         //Making the settle up button 
         ImGui::Spacing();
 
-        if (ImGui::Button("Settle Up", ImVec2(-1, 40))) { //Button for the settle up
-            //Code for it to run
-            onSettleUp();//check
+        // Disable the settle up button once the session is settled
+        ImGui::BeginDisabled(settled_);
+
+        if (ImGui::Button("Settle Up", ImVec2(-1, 40))) {
+            onSettleUp();
         }
+
+        ImGui::EndDisabled();
 
         ImGui::TextWrapped(
             "When the game is finished click settle up to figure out who owes who." //What the function does
