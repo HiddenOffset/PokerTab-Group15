@@ -37,6 +37,7 @@
 - **Impact:** 2 Critical
 - **Cost in days:** 4 Days
 - **Exposure:** 0.4 * 4 = 1.6
+- **Final Status:** Watching
 
 **Risk 5**: Given that users may have the tendencies to be addicted to gambling or are already gambling addicts, then there is concern that this software will end up doing more harm by helping to facilitate their potential or real gambling addiction.
 
