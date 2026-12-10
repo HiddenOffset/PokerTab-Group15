@@ -37,10 +37,15 @@ namespace pokertab {
         void onRemovePlayer(int playerId);
         void onBuyIn(int playerId, const std::string& amount);
         void onCashOut(int playerId, const std::string& amount);  // planned
+        //this will handle the settlemnt action for the dashboard
+        void onSettleUp();
+        //End of handler declaration 
         void onUndo();                                            // planned
 
         bool hasSession() const { return session_.has_value(); }
-
+		//This will return if it has been settled
+        bool isSettled() const { return settled_; }
+        //ending addition
     private:
         void persist();
         void showStatus(std::string text);
@@ -53,7 +58,11 @@ namespace pokertab {
 
         std::optional<Session> session_;
         std::filesystem::path sessionPath_;
-
+       //Bennging of settle up
+        bool settled_ = false; //Tracking if the settle has been done properly
+		std::vector<Payment> payments_; // vector to hold the payments for the settle up
+		//Ending of settle up
+       
         // new-session dialog
         std::string newName_;
         std::string newDefaultBuyIn_ = "20.00";

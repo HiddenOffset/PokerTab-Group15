@@ -38,7 +38,7 @@ namespace pokertab {
             return "...";
         }
     }
-	//end of the ... for the name column
+    //end of the ... for the name column
 
     Dashboard::Dashboard() { refreshRecent(); }
 
@@ -63,7 +63,7 @@ namespace pokertab {
         std::error_code ec;
         for (const auto& entry : fs::directory_iterator(SessionStore::defaultSessionsDir(), ec)) {
             const auto filename = entry.path().filename().string();
-            if (entry.is_regular_file() && filename.size() >= std::string(SessionStore::kFileExtension).size() && filename.compare(filename.size() - std::string(SessionStore::kFileExtension).size(),std::string(SessionStore::kFileExtension).size(),SessionStore::kFileExtension) == 0)
+            if (entry.is_regular_file() && filename.size() >= std::string(SessionStore::kFileExtension).size() && filename.compare(filename.size() - std::string(SessionStore::kFileExtension).size(), std::string(SessionStore::kFileExtension).size(), SessionStore::kFileExtension) == 0)
                 recent_.push_back(entry.path());
         }
         std::sort(recent_.begin(), recent_.end(), [](const fs::path& a, const fs::path& b) {
@@ -155,7 +155,8 @@ namespace pokertab {
         if (auto error = session_->removePlayer(playerId)) {
             if (*error == RemovePlayerError::HasTransactions) {
                 showStatus("Cannot remove " + playerName + " because they have buy-ins.");
-            } else {
+            }
+            else {
                 showStatus("Player not found.");
             }
             return;
@@ -217,7 +218,7 @@ namespace pokertab {
         }
 
         const auto error = session_->recordCashOut(playerId, amount);
-        if(error){
+        if (error) {
             switch (*error)
             {
             case CashOutError::AlreadyCashedOut:
@@ -236,6 +237,7 @@ namespace pokertab {
             return;
         }
 
+
         selectedPlayerId_ = playerId;
         cashOutError_.clear();
         const Player* player = session_->findPlayer(playerId);
@@ -243,6 +245,35 @@ namespace pokertab {
             " cash-out for " + player->name);
         persist();
     }
+    //Addition of the settle up funciton
+    //this is going to settle the running session and stores the payment results/ Any of the errors are put on the dashboard
+    void Dashboard::onSettleUp() {
+        if (!session_) {
+            showStatus("Create or open a session first.");
+            return;
+        }
+		payments_.clear(); // Clear previous payments/or any attempt results
+
+        //This keeps records and fill payments when it is good
+        if (auto error = session_->recordSettleUp(payments_)) {
+            payments_.clear(); //clears
+            
+            if (*error == SettleUpError::NotAllCashedOut) {
+                showStatus("Must cash out all before settling up.");
+            }
+            else if (*error == SettleUpError::Unbalanced) {
+                showStatus("Buy-Ins and cash-outs are not balanced. Check.");
+            }
+            return;
+        }
+        //Will only wokr if thesessuib after record settle up has passed
+		settled_ = true;
+        persist();
+		showStatus("Everything has been settle up!.");
+    }
+    
+//end of addition 
+
     void Dashboard::onUndo() {  // REQ-22, planned
         //look at the last session transactionId, see if it's buyIn or cashOut,
         //then do the opposite with the amount from that transaction
@@ -549,7 +580,7 @@ namespace pokertab {
         ImGui::EndDisabled();
         ImGui::SameLine();
         ImGui::BeginDisabled(selectedPlayerId_ == 0 || s.findPlayer(selectedPlayerId_) == nullptr);
-        if(ImGui::Button("Cash-out", ImVec2(-1, 40)))
+        if (ImGui::Button("Cash-out", ImVec2(-1, 40)))
         {
             onCashOut(selectedPlayerId_, buyInAmount_);
         }
@@ -560,12 +591,13 @@ namespace pokertab {
 
         if (ImGui::Button("Settle Up", ImVec2(-1, 40))) { //Button for the settle up
             //Code for it to run
+            onSettleUp();//check
         }
 
         ImGui::TextWrapped(
             "When the game is finished click settle up to figure out who owes who." //What the function does
         );
-		//End of the settle up button
+        //End of the settle up button
 
 
         if (!buyInError_.empty())
@@ -581,8 +613,27 @@ namespace pokertab {
         ImGui::BeginChild("Finish Up", ImVec2(0, 150), ImGuiChildFlags_Borders);
 
         ImGui::TextDisabled("Finish Up");
-            ImGui::Spacing();
-            
+        ImGui::Spacing();
+        //display eveything in the finish up pannel 
+        if (payments_.empty()) {
+            ImGui::TextDisabled("No payments to display.");
+        }
+        else {
+            //Will display every payment returned
+            for (const Payment& payment : payments_) {
+                const Player* payer = s.findPlayer(payment.fromPlayerId); //Won
+                const Player* payee = s.findPlayer(payment.toPlayerId); //Lost
+
+                if (payer != nullptr && payee != nullptr) {
+                    ImGui::TextWrapped(
+                        "%s owes %s %s",
+                        payer->name.c_str(),
+                        payee->name.c_str(),
+                        formatCents(payment.amountCents).c_str()
+                    );
+                }
+            }
+        }
 
         ImGui::EndChild();
 
