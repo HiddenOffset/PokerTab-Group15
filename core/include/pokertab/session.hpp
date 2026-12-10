@@ -63,6 +63,7 @@ namespace pokertab {
 
     class Session {
     public:
+        bool settled = false;
         // REQ-1: new empty session with a user-supplied name and the current date.
         static Session create(std::string name);
         // Same, with an explicit YYYY-MM-DD date (tests, reloads).
